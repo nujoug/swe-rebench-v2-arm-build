@@ -57,4 +57,28 @@ python3 scripts/build_eval_cleanup.py \
   --gitlab-registry registry.example.com/namespace/swerebenchv2images
 ```
 
+The command above skips verification and uploads every successful build.
+
+## Verification Before Push
+
+SWE-rebench V2 / Pro V2 verifies before pushing by default. Omit `--skip-eval`; with `--gitlab-registry` set, the script builds, runs golden eval, and only uploads images whose eval matches.
+
+```bash
+python3 scripts/build_eval_cleanup.py \
+  --json ready_tasks_part_1.json \
+  --platform linux/arm64 \
+  --max-workers 8 \
+  --report-json eval_report_part_1.json \
+  --skip-done \
+  --gitlab-registry registry.example.com/namespace/swerebenchv2images
+```
+
+For Slurm with verification before push:
+
+```bash
+GITLAB_REGISTRY=registry.example.com/namespace/swerebenchv2images \
+SKIP_EVAL=0 \
+sbatch --array=0 launch_arm_build.slurm 1
+```
+
 Failed-instance lists are under `handoff/failed_instances/`.
