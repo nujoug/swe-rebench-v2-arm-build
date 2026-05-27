@@ -1,0 +1,28 @@
+FROM --platform=linux/arm64 python:3.10-slim
+
+ARG DEBIAN_FRONTEND=noninteractive
+ENV TZ=Etc/UTC
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    curl \
+    wget \
+    unzip \
+    zip \
+    ca-certificates \
+    build-essential \
+    pkg-config \
+    cmake \
+    gnupg \
+    libssl-dev \
+    zlib1g-dev \
+    libffi-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV PIP_CACHE_DIR=/workspace/.cache/pip \
+    PYTHONPYCACHEPREFIX=/workspace/.cache/pycache
+RUN mkdir -p /workspace/.cache/pip /workspace/.cache/pycache \
+    && pip install --no-cache-dir pytest
+
+RUN adduser --disabled-password --gecos 'dog' nonroot
+WORKDIR /workspace

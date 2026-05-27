@@ -1,0 +1,21 @@
+FROM --platform=linux/arm64 dart:stable
+
+ARG DEBIAN_FRONTEND=noninteractive
+ENV TZ=Etc/UTC
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    curl \
+    wget \
+    unzip \
+    zip \
+    ca-certificates \
+    build-essential \
+    pkg-config \
+    cmake \
+    gnupg \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN adduser --disabled-password --gecos 'dog' nonroot
+
+WORKDIR /workspace
